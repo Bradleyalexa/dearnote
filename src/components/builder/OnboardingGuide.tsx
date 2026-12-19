@@ -193,7 +193,11 @@ export default function OnboardingGuide({
     if (!isOpen || mode !== "tour" || !currentStep) return;
     const el = document.getElementById(currentStep.targetId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      const isMobile = window.innerWidth < 640;
+      el.scrollIntoView({
+        behavior: "smooth",
+        block: isMobile ? "start" : "center",
+      });
     }
     const t1 = setTimeout(updateSpotlight, 120);
     const t2 = setTimeout(updateSpotlight, 420);
@@ -238,35 +242,35 @@ export default function OnboardingGuide({
   // ── MODE 1: WELCOME CHOICE MODAL (Need Onboard vs Self Explore) ──
   if (mode === "welcome") {
     return (
-      <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-gray-900/60 backdrop-blur-sm animate-in fade-in duration-200">
-        <div className="bg-white max-w-lg w-full rounded-3xl p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-in zoom-in-95 duration-200">
+      <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-gray-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="bg-white max-w-sm sm:max-w-lg w-full max-h-[90dvh] overflow-y-auto rounded-2xl sm:rounded-3xl p-4 sm:p-7 shadow-2xl border border-gray-100 relative animate-in zoom-in-95 duration-200">
           {/* Close (X) */}
           <button
             type="button"
             onClick={onClose}
             aria-label={isId ? "Tutup panduan" : "Close guide"}
-            className="absolute top-4 right-4 p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+            className="absolute top-3 right-3 sm:top-4 sm:right-4 p-1.5 sm:p-2 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
 
           {/* Header */}
-          <div className="text-center mb-6">
-            <div className="mx-auto w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center mb-4 shadow-xs">
-              <Sparkles className="w-7 h-7 text-amber-600" />
+          <div className="text-center mb-4 sm:mb-6">
+            <div className="mx-auto w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center mb-2.5 sm:mb-3.5 shadow-2xs">
+              <Sparkles className="w-5 h-5 sm:w-7 sm:h-7 text-amber-600" />
             </div>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+            <h3 className="font-serif text-xl sm:text-3xl font-bold text-gray-900 mb-1 sm:mb-2">
               {isId ? "Selamat Datang di DearNote" : "Welcome to DearNote"}
             </h3>
-            <p className="text-sm text-gray-600 leading-relaxed max-w-sm mx-auto">
+            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed max-w-xs sm:max-w-sm mx-auto">
               {isId
-                ? "Mau dipandu langkah demi langkah membuat kartumu, atau langsung eksplorasi sendiri?"
-                : "Would you like a quick step-by-step walkthrough, or prefer to explore on your own?"}
+                ? "Mau dipandu langkah demi langkah, atau langsung eksplorasi sendiri?"
+                : "Want a quick step-by-step walkthrough, or explore on your own?"}
             </p>
           </div>
 
           {/* Primary 2-Way Choice: Need Onboard vs Self Explore */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 mb-4 sm:mb-6">
             {/* Option A: Need Onboard */}
             <button
               type="button"
@@ -274,25 +278,25 @@ export default function OnboardingGuide({
                 setStepIndex(0);
                 setMode("tour");
               }}
-              className="group text-left p-5 rounded-2xl border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-md hover:shadow-lg cursor-pointer flex flex-col justify-between gap-3"
+              className="group text-left p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border-2 border-gray-900 bg-gray-900 text-white hover:bg-gray-800 transition-all shadow-md hover:shadow-lg cursor-pointer flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3"
             >
-              <div className="flex items-center justify-between w-full">
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white/15 text-amber-300">
-                  <Compass className="w-5 h-5" />
+              <div className="flex items-center justify-between sm:w-full flex-shrink-0">
+                <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 text-amber-300">
+                  <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-amber-200">
+                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-amber-200">
                   {isId ? "Direkomendasikan" : "Recommended"}
                 </span>
               </div>
-              <div>
-                <p className="font-bold text-base mb-1 flex items-center gap-1.5">
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-sm sm:text-base mb-0.5 sm:mb-1 flex items-center gap-1.5">
                   {isId ? "Pandu Saya" : "Guide Me"}
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-1" />
                 </p>
-                <p className="text-xs text-gray-300 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-gray-300 leading-snug sm:leading-relaxed">
                   {isId
-                    ? "Tur singkat 6 langkah — lihat cara pilih tema, isi pesan, media, & preview."
-                    : "Quick 6-step tour — see how to pick themes, write messages, add media & preview."}
+                    ? "Tur singkat 6 langkah — pilih tema, isi pesan, media, & preview."
+                    : "Quick 6-step tour — themes, messages, media & preview."}
                 </p>
               </div>
             </button>
@@ -301,37 +305,37 @@ export default function OnboardingGuide({
             <button
               type="button"
               onClick={onClose}
-              className="group text-left p-5 rounded-2xl border-2 border-gray-200 bg-white hover:border-gray-400 hover:bg-gray-50/70 text-gray-900 transition-all cursor-pointer flex flex-col justify-between gap-3"
+              className="group text-left p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border-2 border-gray-200 bg-white hover:border-gray-400 hover:bg-gray-50/70 text-gray-900 transition-all cursor-pointer flex flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3"
             >
-              <div className="flex items-center justify-between w-full">
-                <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gray-100 text-gray-700 group-hover:bg-gray-200 transition-colors">
-                  <CheckCircle2 className="w-5 h-5" />
+              <div className="flex items-center justify-between sm:w-full flex-shrink-0">
+                <span className="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gray-100 text-gray-700 group-hover:bg-gray-200 transition-colors">
+                  <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">
+                <span className="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gray-100 text-gray-500">
                   {isId ? "Lewati" : "Skip"}
                 </span>
               </div>
-              <div>
-                <p className="font-bold text-base mb-1">
+              <div className="flex-1 min-w-0">
+                <p className="font-bold text-sm sm:text-base mb-0.5 sm:mb-1">
                   {isId ? "Jelajahi Sendiri" : "Self Explore"}
                 </p>
-                <p className="text-xs text-gray-500 leading-relaxed">
+                <p className="text-[11px] sm:text-xs text-gray-500 leading-snug sm:leading-relaxed">
                   {isId
-                    ? "Langsung mulai buat kartumu secara bebas. Panduan tetap bisa dibuka kapan saja."
-                    : "Jump right in and explore freely. You can reopen this guide anytime."}
+                    ? "Langsung buat sendiri. Panduan tetap bisa dibuka kapan saja."
+                    : "Jump right in freely. Reopen this guide anytime."}
                 </p>
               </div>
             </button>
           </div>
 
           {/* Quick Recipient Filter Shortcuts */}
-          <div className="pt-4 border-t border-gray-100">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 text-center mb-3">
+          <div className="pt-3 sm:pt-4 border-t border-gray-100">
+            <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-gray-400 text-center mb-2 sm:mb-3">
               {isId
-                ? "Atau langsung cari template berdasarkan penerima:"
-                : "Or jump straight to templates by recipient:"}
+                ? "Atau langsung filter template untuk:"
+                : "Or filter templates by recipient:"}
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
               {(
                 [
                   { id: "couple", emoji: "💖", labelId: "Pasangan", labelEn: "Couple" },
@@ -347,7 +351,7 @@ export default function OnboardingGuide({
                     onSelectRecipientFilter(item.id);
                     onClose();
                   }}
-                  className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-gray-200 hover:border-gray-900 hover:bg-gray-50 text-xs font-semibold text-gray-700 transition-all cursor-pointer"
+                  className="flex items-center justify-center gap-1 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg sm:rounded-xl border border-gray-200 hover:border-gray-900 hover:bg-gray-50 text-[11px] sm:text-xs font-semibold text-gray-700 transition-all cursor-pointer"
                 >
                   <span>{item.emoji}</span>
                   <span>{isId ? item.labelId : item.labelEn}</span>
@@ -403,31 +407,31 @@ export default function OnboardingGuide({
         />
       )}
 
-      {/* Floating Tour Card (Bottom-docked on mobile, bottom-center floating on desktop for zero overlap/clipping) */}
-      <div className="fixed inset-x-0 bottom-4 sm:bottom-6 px-4 flex justify-center pointer-events-none z-[75]">
-        <div className="pointer-events-auto bg-white w-full max-w-md rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
+      {/* Floating Tour Card (Compact bottom-docked on mobile, bottom-center floating on desktop) */}
+      <div className="fixed inset-x-0 bottom-2.5 sm:bottom-6 px-3 sm:px-4 flex justify-center pointer-events-none z-[75]">
+        <div className="pointer-events-auto bg-white w-full max-w-sm sm:max-w-md rounded-2xl shadow-2xl border border-gray-200 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-200">
           {/* Progress Bar */}
-          <div className="h-1.5 w-full bg-gray-100">
+          <div className="h-1 sm:h-1.5 w-full bg-gray-100">
             <div
               className="h-full bg-gray-900 transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
 
-          <div className="p-5 sm:p-6">
+          <div className="p-3.5 sm:p-5">
             {/* Top Row: Step Counter + Skip */}
-            <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center justify-between gap-2 mb-2 sm:mb-3">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gray-100">
+                <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-gray-100">
                   {currentStep.icon}
                 </span>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 block leading-tight">
                     {isId
-                      ? `Langkah ${stepIndex + 1} dari ${TOUR_STEPS.length}`
-                      : `Step ${stepIndex + 1} of ${TOUR_STEPS.length}`}
+                      ? `Langkah ${stepIndex + 1} / ${TOUR_STEPS.length}`
+                      : `Step ${stepIndex + 1} / ${TOUR_STEPS.length}`}
                   </span>
-                  <span className="text-xs font-semibold text-gray-700">
+                  <span className="text-[11px] sm:text-xs font-semibold text-gray-700">
                     {isId ? currentStep.badge.id : currentStep.badge.en}
                   </span>
                 </div>
@@ -436,51 +440,51 @@ export default function OnboardingGuide({
               <button
                 type="button"
                 onClick={onClose}
-                className="text-xs font-semibold text-gray-400 hover:text-gray-800 px-2.5 py-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
+                className="text-[11px] sm:text-xs font-semibold text-gray-400 hover:text-gray-800 px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer"
               >
                 {isId ? "Lewati" : "Skip"}
               </button>
             </div>
 
             {/* Content */}
-            <h4 className="font-serif text-lg sm:text-xl font-bold text-gray-900 mb-1.5">
+            <h4 className="font-serif text-base sm:text-xl font-bold text-gray-900 mb-1">
               {isId ? currentStep.title.id : currentStep.title.en}
             </h4>
-            <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-3">
+            <p className="text-xs sm:text-sm text-gray-600 leading-snug sm:leading-relaxed mb-2.5 sm:mb-3">
               {isId ? currentStep.description.id : currentStep.description.en}
             </p>
 
             {/* Pro Tip */}
-            <div className="bg-amber-50/80 border border-amber-200/70 rounded-xl px-3.5 py-2.5 text-[11px] sm:text-xs text-amber-900 font-medium mb-4">
+            <div className="bg-amber-50/80 border border-amber-200/70 rounded-lg sm:rounded-xl px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs text-amber-900 font-medium mb-3 sm:mb-4 leading-snug">
               {isId ? currentStep.tip.id : currentStep.tip.en}
             </div>
 
             {/* Navigation Footer */}
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
                 disabled={stepIndex === 0}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl border border-gray-200 text-[11px] sm:text-xs font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-35 disabled:cursor-not-allowed transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 {isId ? "Kembali" : "Back"}
               </button>
 
               {/* Step dots */}
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {TOUR_STEPS.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     aria-label={`Step ${idx + 1}`}
                     onClick={() => setStepIndex(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
+                    className={`h-1.5 sm:h-2 rounded-full transition-all cursor-pointer ${
                       idx === stepIndex
-                        ? "w-5 bg-gray-900"
+                        ? "w-4 sm:w-5 bg-gray-900"
                         : idx < stepIndex
-                        ? "w-2 bg-gray-400"
-                        : "w-2 bg-gray-200"
+                        ? "w-1.5 sm:w-2 bg-gray-400"
+                        : "w-1.5 sm:w-2 bg-gray-200"
                     }`}
                   />
                 ))}
@@ -495,11 +499,11 @@ export default function OnboardingGuide({
                     setStepIndex((prev) => prev + 1);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold shadow-sm transition-all cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-[11px] sm:text-xs font-bold shadow-sm transition-all cursor-pointer"
               >
                 {isLastStep ? (
                   <>
-                    {isId ? "Mulai Buat!" : "Start Creating!"}
+                    {isId ? "Mulai!" : "Start!"}
                     <CheckCircle2 className="w-3.5 h-3.5" />
                   </>
                 ) : (
