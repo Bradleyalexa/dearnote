@@ -6,10 +6,12 @@ import LanguageSelector from "@/components/LanguageSelector";
 import { useI18nStore } from "@/lib/i18n/store";
 import { translations } from "@/lib/i18n/translations";
 import { useEffect, useState } from "react";
+import { BookOpen } from "lucide-react";
 
 export default function CreatePage() {
   const { lang } = useI18nStore();
   const [mounted, setMounted] = useState(false);
+  const [guideTrigger, setGuideTrigger] = useState(0);
 
   useEffect(() => {
     setMounted(true);
@@ -24,16 +26,24 @@ export default function CreatePage() {
 
       {/* Header / Logo */}
       <header className="w-full border-b border-gray-100 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center gap-3">
           <Link href="/" className="flex items-center group">
             <img
               src="/img/dearnote_logo.png"
               alt={t.logoAlt}
-              className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </Link>
           
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex items-center gap-2.5 sm:gap-5">
+            <button
+              type="button"
+              onClick={() => setGuideTrigger((n) => n + 1)}
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 text-xs sm:text-sm font-semibold text-amber-900 transition-all cursor-pointer shadow-2xs"
+            >
+              <BookOpen className="w-4 h-4 text-amber-600" />
+              <span>{currentLang === "id" ? "Cara Buat" : "How to Create"}</span>
+            </button>
             <LanguageSelector />
             <Link
               href="/"
@@ -50,7 +60,7 @@ export default function CreatePage() {
 
       {/* Main builder form body */}
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        <CardBuilder />
+        <CardBuilder openGuideTrigger={guideTrigger} />
       </main>
 
       {/* Footer */}

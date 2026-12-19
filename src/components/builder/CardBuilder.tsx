@@ -10,10 +10,16 @@ import VoiceNoteUploader from "./VoiceNoteUploader";
 import BackgroundMusicSelector from "./BackgroundMusicSelector";
 import LivePreview from "./LivePreview";
 import TemplatePicker from "./TemplatePicker";
+import OnboardingGuide from "./OnboardingGuide";
+import { Compass } from "lucide-react";
 import { useI18nStore } from "@/lib/i18n/store";
 import { translations } from "@/lib/i18n/translations";
 
-export default function CardBuilder() {
+interface CardBuilderProps {
+  openGuideTrigger?: number;
+}
+
+export default function CardBuilder({ openGuideTrigger = 0 }: CardBuilderProps) {
   const { lang } = useI18nStore();
   const [mounted, setMounted] = useState(false);
 
@@ -34,6 +40,7 @@ export default function CardBuilder() {
   const [bgMusicBlobUrl, setBgMusicBlobUrl] = useState<string | null>(null);
   
   const [showOnboarding, setShowOnboarding] = useState(false);
+  const [onboardingMode, setOnboardingMode] = useState<"welcome" | "tour">("welcome");
   const [onboardingFilter, setOnboardingFilter] = useState<"couple" | "friend" | "family" | "general" | null>(null);
 
   const {
@@ -115,6 +122,14 @@ export default function CardBuilder() {
     }
   }, []);
 
+  // Reopen guide whenever "Cara Buat" button in /create header is clicked
+  useEffect(() => {
+    if (openGuideTrigger > 0) {
+      setOnboardingMode("welcome");
+      setShowOnboarding(true);
+    }
+  }, [openGuideTrigger]);
+
   // Auto-save draft to localStorage with 1.5s debounce
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -182,17 +197,30 @@ export default function CardBuilder() {
         className="lg:col-span-2 space-y-6 sm:space-y-8 bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm"
       >
         {/* Header */}
-        <div className="pb-6 border-b border-gray-100">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
-            {t.builderTitle}
-          </h2>
-          <p className="text-sm text-gray-600">
-            {t.builderSubtitle}
-          </p>
+        <div className="pb-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+          <div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+              {t.builderTitle}
+            </h2>
+            <p className="text-sm text-gray-600">
+              {t.builderSubtitle}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setOnboardingMode("welcome");
+              setShowOnboarding(true);
+            }}
+            className="self-start inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:border-gray-300 text-xs font-semibold text-gray-700 transition-all cursor-pointer flex-shrink-0"
+          >
+            <Compass className="w-4 h-4 text-amber-600" />
+            {currentLang === "id" ? "Panduan" : "Guide"}
+          </button>
         </div>
 
         {/* 1. Template Selector */}
-        <div className="space-y-3">
+        <div id="tour-template" className="space-y-3 scroll-mt-24">
           <label className="block text-sm font-semibold text-gray-900">
             {t.templateLabel}
           </label>
@@ -278,7 +306,7 @@ export default function CardBuilder() {
         )}
 
         {/* 2. Sender and Recipient */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        <div id="tour-names" className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 scroll-mt-24">
           <div className="space-y-2">
             <label className="block text-sm font-semibold text-gray-900">
               {t.fromLabel} <span className="text-red-500">*</span>
@@ -323,7 +351,7 @@ export default function CardBuilder() {
         </div>
 
         {/* 3. Access Code */}
-        <div className="space-y-2 bg-amber-50 border border-amber-200 rounded-xl p-5">
+        <div id="tour-passcode" className="space-y-2 bg-amber-50 border border-amber-200 rounded-xl p-5 scroll-mt-24">
           <div className="flex items-center gap-2 mb-2">
             <svg className="w-5 h-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
@@ -348,7 +376,7 @@ export default function CardBuilder() {
         </div>
 
         {/* 4. Letter Contents */}
-        <div className="space-y-4 sm:space-y-6">
+        <div id="tour-letter" className="space-y-4 sm:space-y-6 scroll-mt-24">
           <div className="space-y-2">
             <label className="block text-sm font-semibold text-gray-900">
               {formValues.template === "boyfriend_permit"
@@ -654,49 +682,52 @@ export default function CardBuilder() {
           </div>
         )}
 
-        {/* 5. Photo Uploader */}
-        <Controller
-          control={control}
-          name="photos"
-          render={({ field }) => (
-            <PhotoUploader 
-              value={field.value} 
-              onChange={field.onChange} 
-              max={
-                formValues.template === "date_invitation" || 
-                formValues.template === "boyfriend_permit" ||
-                formValues.template === "selfie_detector" ||
-                formValues.template === "selfie_request"
-                  ? 1
-                  : formValues.template === "date_ticket"
-                  ? 2
-                  : 5
-              } 
-            />
-          )}
-        />
+        {/* 5. Media & Audio Group (Photos, Voice Note, Background Music) */}
+        <div id="tour-media" className="space-y-6 sm:space-y-8 scroll-mt-24">
+          {/* 5. Photo Uploader */}
+          <Controller
+            control={control}
+            name="photos"
+            render={({ field }) => (
+              <PhotoUploader 
+                value={field.value} 
+                onChange={field.onChange} 
+                max={
+                  formValues.template === "date_invitation" || 
+                  formValues.template === "boyfriend_permit" ||
+                  formValues.template === "selfie_detector" ||
+                  formValues.template === "selfie_request"
+                    ? 1
+                    : formValues.template === "date_ticket"
+                    ? 2
+                    : 5
+                } 
+              />
+            )}
+          />
 
-        {/* 6. Voice Note Uploader */}
-        <Controller
-          control={control}
-          name="voiceNote"
-          render={({ field }) => (
-            <VoiceNoteUploader value={field.value} onChange={field.onChange} />
-          )}
-        />
+          {/* 6. Voice Note Uploader */}
+          <Controller
+            control={control}
+            name="voiceNote"
+            render={({ field }) => (
+              <VoiceNoteUploader value={field.value} onChange={field.onChange} />
+            )}
+          />
 
-        {/* 7. Background Music Selector */}
-        <Controller
-          control={control}
-          name="bgMusic"
-          render={({ field }) => (
-            <BackgroundMusicSelector
-              value={field.value}
-              onChange={field.onChange}
-              onBlobUrlChange={setBgMusicBlobUrl}
-            />
-          )}
-        />
+          {/* 7. Background Music Selector */}
+          <Controller
+            control={control}
+            name="bgMusic"
+            render={({ field }) => (
+              <BackgroundMusicSelector
+                value={field.value}
+                onChange={field.onChange}
+                onBlobUrlChange={setBgMusicBlobUrl}
+              />
+            )}
+          />
+        </div>
 
         {/* 8. Final Message */}
         <div className="space-y-2">
@@ -856,104 +887,20 @@ export default function CardBuilder() {
         </div>
       )}
 
-      {/* Onboarding Dialog / Wizard */}
-      {mounted && showOnboarding && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-white max-w-xl w-full rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative animate-in zoom-in-95 duration-300 flex flex-col items-center">
-            {/* Header decoration */}
-            <div className="w-16 h-16 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-3xl mb-4 shadow-inner">
-              🎁
-            </div>
-            
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-gray-900 mb-2">
-              {currentLang === "en" ? "Who is this card for?" : "Untuk siapa kartu ini dibuat?"}
-            </h3>
-            <p className="text-sm text-gray-600 max-w-md">
-              {currentLang === "en" 
-                ? "We will recommend the best layouts and designs tailored to your recipient." 
-                : "Kami akan merekomendasikan desain dan tata letak terbaik yang paling pas untuk penerima."}
-            </p>
-
-            {/* Grid of options */}
-            <div className="grid grid-cols-2 gap-4 w-full mt-6">
-              <button
-                type="button"
-                onClick={() => {
-                  setOnboardingFilter("couple");
-                  localStorage.setItem("dearnote_onboarding_shown", "true");
-                  setShowOnboarding(false);
-                }}
-                className="group p-5 border-2 border-gray-100 hover:border-pink-300 rounded-2xl bg-white hover:bg-pink-50/30 text-center transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-pink-100 flex flex-col items-center gap-2"
-              >
-                <span className="text-3xl group-hover:scale-110 transition-transform">💖</span>
-                <span className="text-sm font-bold text-gray-900">{currentLang === "en" ? "Couple" : "Pasangan"}</span>
-                <span className="text-[10px] text-gray-500 font-medium leading-tight">
-                  {currentLang === "en" ? "Boyfriend, girlfriend, crush" : "Pacar, pasangan LDR, suami/istri"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setOnboardingFilter("friend");
-                  localStorage.setItem("dearnote_onboarding_shown", "true");
-                  setShowOnboarding(false);
-                }}
-                className="group p-5 border-2 border-gray-100 hover:border-blue-300 rounded-2xl bg-white hover:bg-blue-50/30 text-center transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-blue-100 flex flex-col items-center gap-2"
-              >
-                <span className="text-3xl group-hover:scale-110 transition-transform">👯</span>
-                <span className="text-sm font-bold text-gray-900">{currentLang === "en" ? "Friend" : "Sahabat"}</span>
-                <span className="text-[10px] text-gray-500 font-medium leading-tight">
-                  {currentLang === "en" ? "Best friends, classmates" : "Teman dekat, wisuda, perpisahan"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setOnboardingFilter("family");
-                  localStorage.setItem("dearnote_onboarding_shown", "true");
-                  setShowOnboarding(false);
-                }}
-                className="group p-5 border-2 border-gray-100 hover:border-amber-300 rounded-2xl bg-white hover:bg-amber-50/30 text-center transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-amber-100 flex flex-col items-center gap-2"
-              >
-                <span className="text-3xl group-hover:scale-110 transition-transform">🏠</span>
-                <span className="text-sm font-bold text-gray-900">{currentLang === "en" ? "Family" : "Keluarga"}</span>
-                <span className="text-[10px] text-gray-500 font-medium leading-tight">
-                  {currentLang === "en" ? "Parents, siblings, babies" : "Ibu, Ayah, saudara kandung"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setOnboardingFilter("general");
-                  localStorage.setItem("dearnote_onboarding_shown", "true");
-                  setShowOnboarding(false);
-                }}
-                className="group p-5 border-2 border-gray-100 hover:border-purple-300 rounded-2xl bg-white hover:bg-purple-50/30 text-center transition-all duration-200 cursor-pointer hover:shadow-lg hover:shadow-purple-100 flex flex-col items-center gap-2"
-              >
-                <span className="text-3xl group-hover:scale-110 transition-transform">✨</span>
-                <span className="text-sm font-bold text-gray-900">{currentLang === "en" ? "General" : "Umum"}</span>
-                <span className="text-[10px] text-gray-500 font-medium leading-tight">
-                  {currentLang === "en" ? "Teachers, general greetings" : "Guru, ucapan selamat, hari raya"}
-                </span>
-              </button>
-            </div>
-
-            {/* Skip Option */}
-            <button
-              type="button"
-              onClick={() => {
-                localStorage.setItem("dearnote_onboarding_shown", "true");
-                setShowOnboarding(false);
-              }}
-              className="mt-6 text-xs text-gray-500 hover:text-gray-900 font-bold uppercase tracking-wider transition-colors hover:underline cursor-pointer decoration-dotted"
-            >
-              {currentLang === "en" ? "Skip & View All Templates" : "Lewati & Lihat Semua Template"}
-            </button>
-          </div>
-        </div>
+      {/* Interactive Onboarding & Guided Tutorial */}
+      {mounted && (
+        <OnboardingGuide
+          lang={currentLang}
+          isOpen={showOnboarding}
+          initialMode={onboardingMode}
+          onClose={() => {
+            localStorage.setItem("dearnote_onboarding_shown", "true");
+            setShowOnboarding(false);
+          }}
+          onSelectRecipientFilter={(filter) => {
+            setOnboardingFilter(filter);
+          }}
+        />
       )}
     </div>
   );
