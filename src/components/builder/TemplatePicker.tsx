@@ -205,6 +205,89 @@ export const TEMPLATE_REGISTRY: {
     accent: "linear-gradient(135deg, #050816, #1A1B41, #F5D076)",
     tags: ["New Year", "2027", "Fireworks", "Interactive", "Flagship"],
   },
+  // ── Luxury Seasonal Collection — Ornate / Grand Festive ──
+  {
+    id: "christmas_atelier",
+    name: "Noël Atelier (Christmas Ornate)",
+    description: "British heritage luxury stationery in deep pine, oxblood burgundy & gold foil. Fine-line botanical holly engravings, tactile wax-sealed envelope opening, and cotton parchment letter.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #0E2419, #5C1620, #D4AF6A)",
+    tags: ["Christmas", "Ornate", "Luxury", "Editorial"],
+  },
+  {
+    id: "new_year_deco",
+    name: "Gatsby Midnight (New Year Ornate)",
+    description: "1920s Art Deco grand hotel invitation in obsidian navy & champagne gold foil. Stepped geometric frames, radiating sunburst behind a sculptural 2027 numeral, and parting Deco doors.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #080C18, #10172B, #E6C987)",
+    tags: ["New Year", "Ornate", "Luxury", "Art Deco"],
+  },
+  {
+    id: "imlek_ming",
+    name: "Imperial Ming Lattice (Imlek Ornate)",
+    description: "Luxury crimson lacquer red packet inspired by Shanghai heritage craft. Fine-line Ming window lattice framing, auspicious xiangyun clouds, sculpted gold-foil 福 clasp, and xuan rice-paper insert.",
+    category: "hari_raya",
+    audience: ["general", "family", "friend", "couple"],
+    accent: "linear-gradient(135deg, #7A1216, #981B1F, #E6C068)",
+    tags: ["Imlek", "Lunar New Year", "Ornate", "Luxury"],
+  },
+  {
+    id: "imlek_fire_goat",
+    name: "Fire Goat 2027 — Ding Wei (Imlek Shio)",
+    description: "2027 Collector's Edition celebrating the Year of the Fire Goat (丁未年). Sculptural gold-foil Fire Goat medallion, rising flame-cloud scrolls, cinnabar lacquer red packet, and xuan ivory letterpress.",
+    category: "hari_raya",
+    audience: ["general", "family", "friend", "couple"],
+    accent: "linear-gradient(135deg, #9E1B16, #4A0707, #DFB864)",
+    tags: ["Imlek", "2027", "Shio", "Kambing Api", "Fire Goat", "Luxury"],
+  },
+  {
+    id: "lebaran_andalus",
+    name: "Andalusian Eid (Lebaran Ornate)",
+    description: "Alhambra architectural stationery in deep jewel emerald, alabaster cream & burnished brass gold. Fine-line Moroccan arch, hanging filigree lantern, 8-point Rub el Hizb medallion, and Amiri calligraphy.",
+    category: "hari_raya",
+    audience: ["general", "family", "friend", "couple"],
+    accent: "linear-gradient(135deg, #0B3529, #124838, #D9B664)",
+    tags: ["Lebaran", "Eid", "Ornate", "Luxury"],
+  },
+  // ── Luxury Seasonal Collection — Minimalist Elegan ──
+  {
+    id: "christmas_minimal",
+    name: "Winter Press (Christmas Minimal)",
+    description: "Gallery-grade minimalist Christmas letterpress on heavyweight alabaster cotton paper. Single fine-line pine sprig engraving, Cormorant Garamond italic, and quiet archival stamps.",
+    category: "minimal",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #F7F4EE, #EFEAE0, #1B2D24)",
+    tags: ["Christmas", "Minimalist", "Luxury", "Letterpress"],
+  },
+  {
+    id: "new_year_minimal",
+    name: "Monolith 2027 (New Year Minimal)",
+    description: "Architectural Swiss-gallery New Year stationery on warm ivory paper. Sculptural Bodoni Moda 2027 numeral crossed by a single champagne-gold hairline rule.",
+    category: "minimal",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #FAF8F4, #C6A86B, #141414)",
+    tags: ["New Year", "Minimalist", "Luxury", "Editorial"],
+  },
+  {
+    id: "imlek_minimal",
+    name: "Vermilion Seal (Imlek Minimal)",
+    description: "Serene East-Asian rice-paper minimalism. Abundant xuan cream negative space, a single vermilion cinnabar 春 chop seal, and one delicate ink plum-blossom branch.",
+    category: "minimal",
+    audience: ["general", "family", "friend", "couple"],
+    accent: "linear-gradient(135deg, #F8F3EB, #EFE8DC, #A62626)",
+    tags: ["Imlek", "Lunar New Year", "Minimalist", "Luxury"],
+  },
+  {
+    id: "lebaran_minimal",
+    name: "Crescent Silk (Lebaran Minimal)",
+    description: "Quiet ecru linen Eid stationery with deep olive-emerald ink and a whisper-thin gold-foil crescent & 8-point star emblem. Calm, spacious, and deeply refined.",
+    category: "minimal",
+    audience: ["general", "family", "friend", "couple"],
+    accent: "linear-gradient(135deg, #F6F2EA, #C4A259, #183329)",
+    tags: ["Lebaran", "Eid", "Minimalist", "Luxury"],
+  },
   {
     id: "ramadhan_blessings",
     name: "Ramadan Blessings",
@@ -453,6 +536,42 @@ const TEMPLATE_TRANSLATIONS: Record<
       name: "New Year 2027 Magic",
       description: "Template Tahun Baru 2027 megah bernuansa midnight navy & emas! Hitung mundur 3-2-1 kembang api, terbangkan 3 lampion harapan ke langit berbintang, baca surat foil emas, lihat polaroid kenangan 2026, dan tap langit untuk nyalakan kembang api!"
     },
+    christmas_atelier: {
+      name: "Noël Atelier (Natal Mewah)",
+      description: "Stationery Natal klasik bergaya British heritage — hijau pinus pekat, burgundy, ukiran garis halus daun holly emas, segel lilin interaktif, dan kertas katun."
+    },
+    new_year_deco: {
+      name: "Gatsby Midnight (Tahun Baru Art Deco)",
+      description: "Undangan mewah Art Deco 1920-an bernuansa navy & foil emas sampanye. Pintu Art Deco yang terbuka, sunburst geometris di balik angka 2027, dan surat foil gading."
+    },
+    imlek_ming: {
+      name: "Imperial Ming Lattice (Imlek Mewah)",
+      description: "Angpao mewah merah lacquer dengan kisi jendela Ming (Lougong) garis emas halus, awan xiangyun, segel kaligrafi emas 福, dan kertas xuan hangat."
+    },
+    imlek_fire_goat: {
+      name: "Kambing Api 2027 — Ding Wei (Imlek Shio)",
+      description: "Edisi kolektor Imlek 2027 Tahun Kambing Api (丁未年). Medali Shio Kambing Api foil emas, ukiran awan api huoyun, angpao merah cinnabar lacquer, dan surat kertas xuan."
+    },
+    lebaran_andalus: {
+      name: "Andalusian Eid (Lebaran Mewah)",
+      description: "Kartu Lebaran elegan bernuansa zamrud pekat, krem gading & emas kuningan. Lengkung mihrab halus, lentera filigri, medali bintang 8-sudut Rub el Hizb, dan kaligrafi Amiri."
+    },
+    christmas_minimal: {
+      name: "Winter Press (Natal Minimalis)",
+      description: "Kartu Natal letterpress minimalis di atas kertas katun alabaster. Satu ukiran garis halus ranting pinus, tipografi Cormorant Garamond, dan nuansa tenang elegan."
+    },
+    new_year_minimal: {
+      name: "Monolith 2027 (Tahun Baru Minimalis)",
+      description: "Desain arsitektural minimalis bergaya galeri Swiss. Angka 2027 sculptural Bodoni Moda di atas kertas gading dengan satu garis tipis emas sampanye."
+    },
+    imlek_minimal: {
+      name: "Vermilion Seal (Imlek Minimalis)",
+      description: "Minimalisme kertas xuan hangat dengan ruang kosong lega, satu cap stempel merah vermilion 春, dan sehelai goresan tinta ranting bunga plum."
+    },
+    lebaran_minimal: {
+      name: "Crescent Silk (Lebaran Minimalis)",
+      description: "Kartu Lebaran minimalis di atas kain linen ecru lembut, tinta hijau zaitun pekat, dan satu lambang bulan sabit & bintang 8-sudut tipis foil emas."
+    },
     ramadhan_blessings: {
       name: "Ramadan Blessings",
       description: "Template Ramadan & Lebaran yang damai. Nyalakan lentera gantung, pukul bedug, buka ketupat interaktif, baca gulungan surat, dan terbangkan lampion!"
@@ -591,6 +710,42 @@ const TEMPLATE_TRANSLATIONS: Record<
       name: "New Year 2027 Magic",
       description: "Midnight navy & champagne gold New Year flagship template! Trigger the 3-2-1 countdown fireworks, release 3 glowing wish lanterns into the starry sky, read golden-foil letters, flip 2026 Polaroid highlights, and tap the sky to launch fireworks!"
     },
+    christmas_atelier: {
+      name: "Noël Atelier (Christmas Ornate)",
+      description: "British heritage luxury stationery in deep pine, oxblood burgundy & gold foil. Fine-line botanical holly engravings, tactile wax-sealed envelope opening, and cotton parchment letter."
+    },
+    new_year_deco: {
+      name: "Gatsby Midnight (New Year Ornate)",
+      description: "1920s Art Deco grand hotel invitation in obsidian navy & champagne gold foil. Stepped geometric frames, radiating sunburst behind a sculptural 2027 numeral, and parting Deco doors."
+    },
+    imlek_ming: {
+      name: "Imperial Ming Lattice (Imlek Ornate)",
+      description: "Luxury crimson lacquer red packet inspired by Shanghai heritage craft. Fine-line Ming window lattice framing, auspicious xiangyun clouds, sculpted gold-foil 福 clasp, and xuan rice-paper insert."
+    },
+    imlek_fire_goat: {
+      name: "Fire Goat 2027 — Ding Wei (Imlek Shio)",
+      description: "2027 Collector's Edition celebrating the Year of the Fire Goat (丁未年). Sculptural gold-foil Fire Goat medallion, rising flame-cloud scrolls, cinnabar lacquer red packet, and xuan ivory letterpress."
+    },
+    lebaran_andalus: {
+      name: "Andalusian Eid (Lebaran Ornate)",
+      description: "Alhambra architectural stationery in deep jewel emerald, alabaster cream & burnished brass gold. Fine-line Moroccan arch, hanging filigree lantern, 8-point Rub el Hizb medallion, and Amiri calligraphy."
+    },
+    christmas_minimal: {
+      name: "Winter Press (Christmas Minimal)",
+      description: "Gallery-grade minimalist Christmas letterpress on heavyweight alabaster cotton paper. Single fine-line pine sprig engraving, Cormorant Garamond italic, and quiet archival stamps."
+    },
+    new_year_minimal: {
+      name: "Monolith 2027 (New Year Minimal)",
+      description: "Architectural Swiss-gallery New Year stationery on warm ivory paper. Sculptural Bodoni Moda 2027 numeral crossed by a single champagne-gold hairline rule."
+    },
+    imlek_minimal: {
+      name: "Vermilion Seal (Imlek Minimal)",
+      description: "Serene East-Asian rice-paper minimalism. Abundant xuan cream negative space, a single vermilion cinnabar 春 chop seal, and one delicate ink plum-blossom branch."
+    },
+    lebaran_minimal: {
+      name: "Crescent Silk (Lebaran Minimal)",
+      description: "Quiet ecru linen Eid stationery with deep olive-emerald ink and a whisper-thin gold-foil crescent & 8-point star emblem. Calm, spacious, and deeply refined."
+    },
     ramadhan_blessings: {
       name: "Ramadan Blessings",
       description: "Warm and peaceful Ramadan/Eid flagship template. Light the hanging lantern, strike the Bedug drum, unwrap the Ketupat, read scroll letters, and watch lanterns float up!"
@@ -724,28 +879,34 @@ export default function TemplatePicker({
   const currentTemplate = TEMPLATE_REGISTRY.find((t) => t.id === value);
 
   const filtered = TEMPLATE_REGISTRY.filter((t) => {
-    // 1. Audience / Category Filter
-    let matchesFilter = true;
+    const query = searchQuery.toLowerCase().trim();
+
+    // When the user types in the search bar, search across ALL templates regardless of active tab
+    if (query !== "") {
+      const nameMatch = getTmplName(t).toLowerCase().includes(query);
+      const descMatch = getTmplDesc(t).toLowerCase().includes(query);
+      const tagMatch = t.tags.some((tag) => tag.toLowerCase().includes(query));
+      const idMatch = t.id.toLowerCase().includes(query);
+      return nameMatch || descMatch || tagMatch || idMatch;
+    }
+
+    // Otherwise apply the active Audience / Category filter
     if (filter !== "semua") {
       const isCategory = ["minimal", "romantic", "playful", "interaktif", "hari_raya"].includes(filter);
       if (isCategory) {
-        matchesFilter = t.category === filter;
-      } else {
-        matchesFilter = t.audience.includes(filter as "couple" | "friend" | "family" | "general");
+        if (filter === "hari_raya") {
+          const seasonalTags = ["christmas", "new year", "imlek", "lunar new year", "lebaran", "eid", "ramadhan", "holiday"];
+          return (
+            t.category === "hari_raya" ||
+            t.tags.some((tag) => seasonalTags.includes(tag.toLowerCase()))
+          );
+        }
+        return t.category === filter;
       }
+      return t.audience.includes(filter as "couple" | "friend" | "family" | "general");
     }
 
-    // 2. Search Query Filter
-    let matchesSearch = true;
-    if (searchQuery.trim() !== "") {
-      const query = searchQuery.toLowerCase().trim();
-      const nameMatch = getTmplName(t).toLowerCase().includes(query);
-      const descMatch = getTmplDesc(t).toLowerCase().includes(query);
-      const tagMatch = t.tags.some(tag => tag.toLowerCase().includes(query));
-      matchesSearch = nameMatch || descMatch || tagMatch;
-    }
-
-    return matchesFilter && matchesSearch;
+    return true;
   }).reverse();
 
   const generatePreview = useCallback((templateId: TemplateType) => {

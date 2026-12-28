@@ -1,4 +1,4 @@
-import { CardDraft, PublishedConfig } from "../schemas/card-draft";
+import { CardDraft, PublishedConfig, hasActiveDigitalGift, normalizeGiftUrl } from "../schemas/card-draft";
 
 /**
  * Transforms a user's CardDraft into a PublishedConfig with active metadata.
@@ -41,6 +41,26 @@ export function generateConfig(cardId: string, draft: CardDraft): PublishedConfi
     flowers: draft.flowers || undefined,
     openingGame: draft.openingGame || undefined,
     favoriteMoments: draft.favoriteMoments || undefined,
+    digitalGift:
+      draft.digitalGift && hasActiveDigitalGift(draft.digitalGift)
+        ? {
+            enabled: true,
+            mode: draft.digitalGift.mode,
+            title: draft.digitalGift.title?.trim() || undefined,
+            message: draft.digitalGift.message?.trim() || undefined,
+            claimUrl: normalizeGiftUrl(draft.digitalGift.claimUrl) || undefined,
+            providerName: draft.digitalGift.providerName?.trim() || undefined,
+            voucherBrand: draft.digitalGift.voucherBrand?.trim() || undefined,
+            voucherCode: draft.digitalGift.voucherCode?.trim() || undefined,
+            voucherUrl: normalizeGiftUrl(draft.digitalGift.voucherUrl) || undefined,
+            qrSrc: draft.digitalGift.qrSrc
+              ? `./assets/gift-qr.webp`
+              : undefined,
+            bankName: draft.digitalGift.bankName?.trim() || undefined,
+            accountNumber: draft.digitalGift.accountNumber?.trim() || undefined,
+            accountHolder: draft.digitalGift.accountHolder?.trim() || undefined,
+          }
+        : undefined,
     lang: draft.lang || undefined,
     publishedAt: publishedAt.toISOString(),
     expiresAt: expiresAt.toISOString(),

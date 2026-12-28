@@ -8,6 +8,7 @@ import { CardDraftSchema, CardDraft } from "@/lib/schemas/card-draft";
 import PhotoUploader from "./PhotoUploader";
 import VoiceNoteUploader from "./VoiceNoteUploader";
 import BackgroundMusicSelector from "./BackgroundMusicSelector";
+import DigitalGiftSection from "./DigitalGiftSection";
 import LivePreview from "./LivePreview";
 import TemplatePicker from "./TemplatePicker";
 import OnboardingGuide from "./OnboardingGuide";
@@ -67,6 +68,7 @@ export default function CardBuilder({ openGuideTrigger = 0 }: CardBuilderProps) 
       themeColor: "green",
       flowers: [],
       openingGame: "cat_paw",
+      digitalGift: undefined,
     },
   });
 
@@ -724,6 +726,18 @@ export default function CardBuilder({ openGuideTrigger = 0 }: CardBuilderProps) 
                 value={field.value}
                 onChange={field.onChange}
                 onBlobUrlChange={setBgMusicBlobUrl}
+              />
+            )}
+          />
+
+          {/* 7b. Optional Digital Gift / Amplop Digital */}
+          <Controller
+            control={control}
+            name="digitalGift"
+            render={({ field }) => (
+              <DigitalGiftSection
+                value={field.value}
+                onChange={field.onChange}
               />
             )}
           />

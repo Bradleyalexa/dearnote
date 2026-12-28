@@ -1,4 +1,5 @@
 import { PublishedConfig } from "../schemas/card-draft";
+import { injectDigitalGiftWidget } from "./digital-gift-widget";
 import { generateClassicEditorialHtml } from "./templates/classic-editorial";
 import { generateScrapbookHtml } from "./templates/scrapbook";
 import { generatePinkBookFoldsHtml } from "./templates/pink-book-folds";
@@ -18,6 +19,15 @@ import { generateSweetCradleHtml } from "./templates/sweet-cradle";
 import { generateTenderWelcomeHtml } from "./templates/tender-welcome";
 import { generateChristmasMagicHtml } from "./templates/christmas-magic";
 import { generateNewYearMagicHtml } from "./templates/new-year-magic";
+import { generateChristmasAtelierHtml } from "./templates/christmas-atelier";
+import { generateNewYearDecoHtml } from "./templates/new-year-deco";
+import { generateImlekMingHtml } from "./templates/imlek-ming";
+import { generateImlekFireGoatHtml } from "./templates/imlek-fire-goat";
+import { generateLebaranAndalusHtml } from "./templates/lebaran-andalus";
+import { generateChristmasMinimalHtml } from "./templates/christmas-minimal";
+import { generateNewYearMinimalHtml } from "./templates/new-year-minimal";
+import { generateImlekMinimalHtml } from "./templates/imlek-minimal";
+import { generateLebaranMinimalHtml } from "./templates/lebaran-minimal";
 import { generateRamadhanBlessingsHtml } from "./templates/ramadhan-blessings";
 import { generateMothersDayHtml } from "./templates/mothers-day";
 import { generateHerbariumBookHtml } from "./templates/herbarium-book";
@@ -135,6 +145,33 @@ export function generateIndexHtml(config: PublishedConfig): string {
     case "new_year_magic":
       html = generateNewYearMagicHtml(config);
       break;
+    case "christmas_atelier":
+      html = generateChristmasAtelierHtml(config);
+      break;
+    case "new_year_deco":
+      html = generateNewYearDecoHtml(config);
+      break;
+    case "imlek_ming":
+      html = generateImlekMingHtml(config);
+      break;
+    case "imlek_fire_goat":
+      html = generateImlekFireGoatHtml(config);
+      break;
+    case "lebaran_andalus":
+      html = generateLebaranAndalusHtml(config);
+      break;
+    case "christmas_minimal":
+      html = generateChristmasMinimalHtml(config);
+      break;
+    case "new_year_minimal":
+      html = generateNewYearMinimalHtml(config);
+      break;
+    case "imlek_minimal":
+      html = generateImlekMinimalHtml(config);
+      break;
+    case "lebaran_minimal":
+      html = generateLebaranMinimalHtml(config);
+      break;
     case "ramadhan_blessings":
       html = generateRamadhanBlessingsHtml(config);
       break;
@@ -166,6 +203,7 @@ export function generateIndexHtml(config: PublishedConfig): string {
       html = generateClassicEditorialHtml(config);
   }
   html = injectTailwindWarningSuppress(html);
+  html = injectDigitalGiftWidget(html, config);
   if (config.lang === "en") {
     html = injectEnglishTranslationScript(html);
   }
@@ -203,6 +241,27 @@ export function injectTailwindWarningSuppress(html: string): string {
       overflow-wrap: break-word !important;
       word-wrap: break-word !important;
       word-break: break-word !important;
+    }
+    /* Keep button labels intact on one line — never split mid-word across lines */
+    button, button span, .chapter-nav button, .chapter-nav button span {
+      word-break: normal !important;
+      overflow-wrap: normal !important;
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+    .chapter-nav {
+      flex-wrap: wrap !important;
+      row-gap: 10px !important;
+      column-gap: 8px !important;
+    }
+    @media (max-width: 440px) {
+      .chapter-nav button {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        font-size: 0.66rem !important;
+        letter-spacing: 0.1em !important;
+        gap: 6px !important;
+      }
     }
     /* Make photo captions larger and ensure they wrap instead of truncating */
     .polaroid-caption, .editorial-caption, .yearbook-caption, 

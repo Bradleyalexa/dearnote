@@ -63,6 +63,7 @@ export default function LivePreview({ draft, bgMusicPreviewUrl, onFlowersChange 
       draft.openingGame !== debouncedDraft.openingGame ||
       JSON.stringify(draft.photos) !== JSON.stringify(debouncedDraft.photos) ||
       JSON.stringify(draft.favoriteMoments) !== JSON.stringify(debouncedDraft.favoriteMoments) ||
+      JSON.stringify(draft.digitalGift) !== JSON.stringify(debouncedDraft.digitalGift) ||
       draft.voiceNote?.src !== debouncedDraft.voiceNote?.src ||
       draft.bgMusic?.src !== debouncedDraft.bgMusic?.src;
 
@@ -105,6 +106,13 @@ export default function LivePreview({ draft, bgMusicPreviewUrl, onFlowersChange 
       config.voiceNote = {
         src: debouncedDraft.voiceNote.src,
         durationSeconds: debouncedDraft.voiceNote.durationSeconds,
+      };
+    }
+
+    if (config.digitalGift && debouncedDraft.digitalGift?.qrSrc) {
+      config.digitalGift = {
+        ...config.digitalGift,
+        qrSrc: debouncedDraft.digitalGift.qrSrc,
       };
     }
 
@@ -288,7 +296,7 @@ export default function LivePreview({ draft, bgMusicPreviewUrl, onFlowersChange 
                 srcDoc={srcDoc}
                 title="Live Card Preview"
                 className="w-full h-full border-none"
-                sandbox="allow-scripts allow-same-origin allow-modals"
+                sandbox="allow-scripts allow-same-origin allow-modals allow-popups allow-popups-to-escape-sandbox"
                 allow="camera; microphone"
               />
             </div>

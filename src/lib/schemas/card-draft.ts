@@ -22,6 +22,15 @@ export const TEMPLATES = [
   "tender_welcome",
   "christmas_magic",
   "new_year_magic",
+  "christmas_atelier",
+  "new_year_deco",
+  "imlek_ming",
+  "imlek_fire_goat",
+  "lebaran_andalus",
+  "christmas_minimal",
+  "new_year_minimal",
+  "imlek_minimal",
+  "lebaran_minimal",
   "ramadhan_blessings",
   "mothers_day",
   "herbarium_book",
@@ -72,6 +81,63 @@ export const FlowerItemSchema = z.object({
   scale: z.number(),
 });
 
+// Digital Gift / Amplop Digital schemas (completely optional)
+export const DigitalGiftModeSchema = z.enum(["envelope_link", "voucher", "receive_qr"]);
+export type DigitalGiftMode = z.infer<typeof DigitalGiftModeSchema>;
+
+export const DraftDigitalGiftSchema = z.object({
+  enabled: z.boolean().optional(),
+  mode: DigitalGiftModeSchema,
+  title: z.string().max(60, { message: "Judul amplop maksimal 60 karakter" }).optional(),
+  message: z.string().max(180, { message: "Pesan amplop maksimal 180 karakter" }).optional(),
+  // Mode 1: Link Amplop (DANA Kaget, GoPay Hadiah, ShopeePay, etc.)
+  claimUrl: z.string().max(500, { message: "Tautan amplop maksimal 500 karakter" }).optional(),
+  providerName: z.string().max(40, { message: "Nama penyedia maksimal 40 karakter" }).optional(),
+  // Mode 2: Kode Voucher / e-Gift
+  voucherBrand: z.string().max(50, { message: "Nama brand maksimal 50 karakter" }).optional(),
+  voucherCode: z.string().max(80, { message: "Kode voucher maksimal 80 karakter" }).optional(),
+  voucherUrl: z.string().max(500, { message: "Tautan redeem maksimal 500 karakter" }).optional(),
+  // Mode 3: QR Terima Angpao / Rekening
+  qrKey: z.string().optional(),
+  qrSrc: z.string().optional(),
+  bankName: z.string().max(40, { message: "Nama bank/e-wallet maksimal 40 karakter" }).optional(),
+  accountNumber: z.string().max(40, { message: "Nomor rekening maksimal 40 karakter" }).optional(),
+  accountHolder: z.string().max(60, { message: "Nama pemilik rekening maksimal 60 karakter" }).optional(),
+});
+
+export type DraftDigitalGift = z.infer<typeof DraftDigitalGiftSchema>;
+
+export const PublishedDigitalGiftSchema = DraftDigitalGiftSchema.omit({ qrKey: true });
+export type PublishedDigitalGift = z.infer<typeof PublishedDigitalGiftSchema>;
+
+export function normalizeGiftUrl(url?: string): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  if (/^javascript:/i.test(trimmed) || /^data:/i.test(trimmed)) return null;
+  if (/^https?:\/\/.+/i.test(trimmed)) return trimmed;
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/.*)?$/i.test(trimmed)) {
+    return `https://${trimmed}`;
+  }
+  return null;
+}
+
+export function hasActiveDigitalGift(
+  gift?: DraftDigitalGift | PublishedDigitalGift | null
+): boolean {
+  if (!gift || gift.enabled === false) return false;
+  if (gift.mode === "envelope_link") {
+    return Boolean(normalizeGiftUrl(gift.claimUrl) || (gift.qrSrc || "").trim());
+  }
+  if (gift.mode === "voucher") {
+    return Boolean((gift.voucherCode || "").trim());
+  }
+  if (gift.mode === "receive_qr") {
+    return Boolean((gift.qrSrc || "").trim() || (gift.accountNumber || "").trim());
+  }
+  return false;
+}
+
 // Schema for card drafts created by the user (pre-payment)
 export const CardDraftSchema = z.object({
   template: TemplateSchema,
@@ -88,6 +154,7 @@ export const CardDraftSchema = z.object({
   themeColor: z.string().max(30).optional(),
   flowers: z.array(FlowerItemSchema).optional(),
   openingGame: z.string().optional(),
+  digitalGift: DraftDigitalGiftSchema.optional(),
   lang: z.string().optional(),
 });
 
@@ -128,6 +195,7 @@ export const PublishedConfigSchema = z.object({
   themeColor: z.string().max(30).optional(),
   flowers: z.array(FlowerItemSchema).optional(),
   openingGame: z.string().optional(),
+  digitalGift: PublishedDigitalGiftSchema.optional(),
   lang: z.string().optional(),
   publishedAt: z.string().datetime(),
   expiresAt: z.string().datetime(),

@@ -12,7 +12,7 @@ import {
 } from "../r2/client";
 import { generateConfig } from "./generate-config";
 import { generateIndexHtml } from "./generate-index-html";
-import type { CardDraft } from "../schemas/card-draft";
+import { hasActiveDigitalGift, type CardDraft } from "../schemas/card-draft";
 
 interface OrderInfo {
   orderId: string;
@@ -53,6 +53,13 @@ function collectPendingAssetKeys(draft: CardDraft): {
 
   for (const photo of draft.photos) addRequiredPendingKey(photo.key);
   if (draft.voiceNote) addRequiredPendingKey(draft.voiceNote.key);
+  if (
+    draft.digitalGift &&
+    hasActiveDigitalGift(draft.digitalGift) &&
+    draft.digitalGift.qrKey
+  ) {
+    addRequiredPendingKey(draft.digitalGift.qrKey);
+  }
 
   // Presets use short catalogue IDs. A key containing a slash is treated as
   // a custom R2 upload by the existing publisher and must be a pending key.
@@ -76,6 +83,13 @@ function getExpectedPublishedKeys(cardId: string, draft: CardDraft): string[] {
 
   if (draft.voiceNote) keys.push(`${cardPrefix}/assets/voice-note.mp3`);
   if (draft.bgMusic) keys.push(`${cardPrefix}/assets/bg-music.mp3`);
+  if (
+    draft.digitalGift &&
+    hasActiveDigitalGift(draft.digitalGift) &&
+    draft.digitalGift.qrKey
+  ) {
+    keys.push(`${cardPrefix}/assets/gift-qr.webp`);
+  }
   return keys;
 }
 
@@ -232,6 +246,18 @@ export async function publishCard(orderId: string): Promise<string> {
       const sourceKey = draft.voiceNote.key;
       const destKey = `cards/${cardId}/assets/voice-note.mp3`;
       console.log(`[Publisher] Copying custom voice note: ${sourceKey} -> ${destKey}`);
+      await copyObject(sourceKey, destKey);
+    }
+
+    // Copy Digital Gift QR Image (if uploaded in envelope_link or receive_qr mode)
+    if (
+      draft.digitalGift &&
+      hasActiveDigitalGift(draft.digitalGift) &&
+      draft.digitalGift.qrKey
+    ) {
+      const sourceKey = draft.digitalGift.qrKey;
+      const destKey = `cards/${cardId}/assets/gift-qr.webp`;
+      console.log(`[Publisher] Copying digital gift QR image: ${sourceKey} -> ${destKey}`);
       await copyObject(sourceKey, destKey);
     }
 
