@@ -197,6 +197,15 @@ export const TEMPLATE_REGISTRY: {
     tags: ["Christmas", "Holiday", "Interactive", "Flagship"],
   },
   {
+    id: "new_year_magic",
+    name: "New Year 2027 Magic",
+    description: "Midnight navy & champagne gold New Year flagship template! Trigger the 3-2-1 countdown fireworks, release 3 glowing wish lanterns into the starry sky, read golden-foil letters, flip 2026 Polaroid highlights, and tap the sky to launch fireworks!",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #050816, #1A1B41, #F5D076)",
+    tags: ["New Year", "2027", "Fireworks", "Interactive", "Flagship"],
+  },
+  {
     id: "ramadhan_blessings",
     name: "Ramadan Blessings",
     description: "Warm and peaceful Ramadan/Eid flagship template. Light the hanging lantern, strike the Bedug drum, unwrap the Ketupat, read scroll letters, and watch lanterns float up!",
@@ -440,6 +449,10 @@ const TEMPLATE_TRANSLATIONS: Record<
       name: "Christmas Magic",
       description: "Template Natal ajaib! Kocok snowglobe interaktif, hias & nyalakan lampu pohon Natal, baca kartu ucapan di bawah lampu peri, dan lihat Santa terbang!"
     },
+    new_year_magic: {
+      name: "New Year 2027 Magic",
+      description: "Template Tahun Baru 2027 megah bernuansa midnight navy & emas! Hitung mundur 3-2-1 kembang api, terbangkan 3 lampion harapan ke langit berbintang, baca surat foil emas, lihat polaroid kenangan 2026, dan tap langit untuk nyalakan kembang api!"
+    },
     ramadhan_blessings: {
       name: "Ramadan Blessings",
       description: "Template Ramadan & Lebaran yang damai. Nyalakan lentera gantung, pukul bedug, buka ketupat interaktif, baca gulungan surat, dan terbangkan lampion!"
@@ -573,6 +586,10 @@ const TEMPLATE_TRANSLATIONS: Record<
     christmas_magic: {
       name: "Christmas Magic",
       description: "Magical Christmas flagship template! Shake the interactive snow globe, decorate & light up the Christmas tree, read cozy cards on glowing fairy lights, and watch Santa fly across the night sky!"
+    },
+    new_year_magic: {
+      name: "New Year 2027 Magic",
+      description: "Midnight navy & champagne gold New Year flagship template! Trigger the 3-2-1 countdown fireworks, release 3 glowing wish lanterns into the starry sky, read golden-foil letters, flip 2026 Polaroid highlights, and tap the sky to launch fireworks!"
     },
     ramadhan_blessings: {
       name: "Ramadan Blessings",

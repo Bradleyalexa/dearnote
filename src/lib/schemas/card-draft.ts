@@ -21,6 +21,7 @@ export const TEMPLATES = [
   "sweet_cradle",
   "tender_welcome",
   "christmas_magic",
+  "new_year_magic",
   "ramadhan_blessings",
   "mothers_day",
   "herbarium_book",

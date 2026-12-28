@@ -17,6 +17,7 @@ import { generateGraduationMemoryLaneHtml } from "./templates/graduation-memory-
 import { generateSweetCradleHtml } from "./templates/sweet-cradle";
 import { generateTenderWelcomeHtml } from "./templates/tender-welcome";
 import { generateChristmasMagicHtml } from "./templates/christmas-magic";
+import { generateNewYearMagicHtml } from "./templates/new-year-magic";
 import { generateRamadhanBlessingsHtml } from "./templates/ramadhan-blessings";
 import { generateMothersDayHtml } from "./templates/mothers-day";
 import { generateHerbariumBookHtml } from "./templates/herbarium-book";
@@ -130,6 +131,9 @@ export function generateIndexHtml(config: PublishedConfig): string {
       break;
     case "christmas_magic":
       html = generateChristmasMagicHtml(config);
+      break;
+    case "new_year_magic":
+      html = generateNewYearMagicHtml(config);
       break;
     case "ramadhan_blessings":
       html = generateRamadhanBlessingsHtml(config);
