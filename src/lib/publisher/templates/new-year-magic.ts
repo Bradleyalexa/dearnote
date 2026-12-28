@@ -2,6 +2,8 @@ import { PublishedConfig } from "../../schemas/card-draft";
 
 export function generateNewYearMagicHtml(config: PublishedConfig): string {
   const hasSecretCode = !!config.secretCode;
+  const toName = (config.toName || "").trim();
+  const fromName = (config.fromName || "").trim();
   const letterTitle = config.letterTitle || "Happy New Year 2027! ✨";
   const escapedLetterBody = JSON.stringify(config.letterBody);
   const photosJson = JSON.stringify(config.photos);
@@ -625,7 +627,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
   <!-- ════════ 1. COUNTDOWN INTRO ════════ -->
   <div class="chapter${!hasSecretCode ? " active" : ""}" id="ch-intro">
     <span class="ch-eyebrow">NEW YEAR CELEBRATION</span>
-    <h1 class="ch-heading font-display">Happy New Year,<br>${config.toName}!</h1>
+    <h1 class="ch-heading font-display">Happy New Year${toName ? `<br><span style="color:var(--ny-gold)">${toName}</span>` : ""}</h1>
     <p class="ch-subheading">Tap the golden clock to count down into a brand new chapter together</p>
 
     <div class="countdown-ring" id="countdown-ring">
@@ -677,13 +679,13 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
       <div class="letter-header">
         <span class="letter-badge">NEW YEAR NOTE • 2027</span>
         <h2 class="letter-title">${letterTitle}</h2>
-        <p class="letter-recipient">Especially for ${config.toName}</p>
+        ${toName ? `<p class="letter-recipient">Especially for ${toName}</p>` : ""}
       </div>
       <div class="letter-body" id="letter-body-text"></div>
       <div class="letter-footer">
         <div>
           <span class="letter-from-label">With warm wishes,</span>
-          <span class="letter-from-name">${config.fromName}</span>
+          <span class="letter-from-name">${fromName || "Your Friend"}</span>
         </div>
         <button class="action-btn-primary" id="letter-next-btn" style="padding:0.65rem 1.25rem;font-size:0.82rem">Next &rarr;</button>
       </div>
@@ -699,7 +701,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
       <div style="font-size:2.4rem;margin-bottom:0.35rem">🥂🎆</div>
       <div class="finale-year">2027</div>
       <p class="finale-msg">&ldquo;${config.finalMessage || "May 2027 bring you endless joy, warm memories, and every dream your heart is hoping for!"}&rdquo;</p>
-      <div class="finale-from">— ${config.fromName}</div>
+      ${fromName ? `<div class="finale-from">— ${fromName}</div>` : ""}
       <p class="finale-hint">Tap anywhere on the sky to launch fireworks! ✨</p>
     </div>
   </div>
