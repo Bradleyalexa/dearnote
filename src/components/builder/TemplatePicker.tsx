@@ -421,11 +421,11 @@ type FilterType =
 
 const FILTER_LABELS: Record<FilterType, string> = {
   semua: "All",
+  hari_raya: "Hari Raya",
   minimal: "Minimal",
   romantic: "Romantic",
   playful: "Playful",
   interaktif: "Interactive",
-  hari_raya: "Hari Raya",
   couple: "For Couple",
   friend: "For Friend",
   family: "For Family",
@@ -878,6 +878,26 @@ export default function TemplatePicker({
 
   const currentTemplate = TEMPLATE_REGISTRY.find((t) => t.id === value);
 
+  const PRIORITY_ORDER: TemplateType[] = [
+    // New Year pinned to very top
+    "new_year_magic",
+    "new_year_deco",
+    "new_year_minimal",
+    // Hari Raya grouped right below New Year
+    "imlek_fire_goat",
+    "imlek_ming",
+    "imlek_minimal",
+    "lebaran_andalus",
+    "lebaran_minimal",
+    "christmas_atelier",
+    "christmas_minimal",
+    "christmas_magic",
+    "ramadhan_blessings",
+    "mothers_day",
+    "teachers_day",
+    "fathers_day",
+  ];
+
   const filtered = TEMPLATE_REGISTRY.filter((t) => {
     const query = searchQuery.toLowerCase().trim();
 
@@ -907,7 +927,16 @@ export default function TemplatePicker({
     }
 
     return true;
-  }).reverse();
+  })
+    .reverse()
+    .sort((a, b) => {
+      const pa = PRIORITY_ORDER.indexOf(a.id);
+      const pb = PRIORITY_ORDER.indexOf(b.id);
+      if (pa !== -1 && pb !== -1) return pa - pb;
+      if (pa !== -1) return -1;
+      if (pb !== -1) return 1;
+      return 0;
+    });
 
   const generatePreview = useCallback((templateId: TemplateType) => {
     setPreviewLoading(true);

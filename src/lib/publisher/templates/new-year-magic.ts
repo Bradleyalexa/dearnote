@@ -404,7 +404,46 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
       border: 1px solid rgba(245, 208, 118, 0.35);
       padding: 0.35rem 0.9rem;
       border-radius: 9999px;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.55rem;
+    }
+    .lantern-tap-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #FFFDF5;
+      background: rgba(245, 208, 118, 0.18);
+      border: 1px solid rgba(245, 208, 118, 0.55);
+      padding: 0.45rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 0.65rem;
+      box-shadow: 0 0 20px rgba(245, 208, 118, 0.24);
+      animation: promptPulse 1.8s ease-in-out infinite;
+    }
+    @keyframes promptPulse {
+      0%, 100% { transform: translateY(0); opacity: 0.9; }
+      50% { transform: translateY(-3px); opacity: 1; }
+    }
+    .lantern-tap-chip {
+      margin-top: 0.55rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ny-gold);
+      background: rgba(14, 22, 51, 0.78);
+      border: 1px solid rgba(245, 208, 118, 0.5);
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      animation: chipGlow 1.6s ease-in-out infinite alternate;
+    }
+    .lantern-item.released .lantern-tap-chip {
+      opacity: 0;
+    }
+    @keyframes chipGlow {
+      from { box-shadow: 0 0 6px rgba(245, 208, 118, 0.25); }
+      to   { box-shadow: 0 0 14px rgba(245, 208, 118, 0.65); }
     }
 
     /* ── 3. Golden Foil Letter ── */
@@ -645,6 +684,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
     <h2 class="ch-heading font-display">Release Wish Lanterns</h2>
     <p class="ch-subheading">Tap all 3 lanterns to send our New Year hopes into the night sky</p>
     <div class="lantern-counter" id="lantern-counter">0 / 3 Lanterns Released ✨</div>
+    <div class="lantern-tap-prompt" id="lantern-tap-prompt">👆 ${config.lang === "en" ? "Tap each glowing lantern to release it!" : "Ketuk setiap lentera untuk menerbangkannya!"}</div>
 
     <div class="lantern-stage">
       <div class="lantern-item" data-lantern="0">
@@ -653,6 +693,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
           <span class="lantern-text">Health &amp; Peace</span>
         </div>
         <div class="lantern-flame"></div>
+        <span class="lantern-tap-chip">${config.lang === "en" ? "Tap" : "Ketuk"}</span>
       </div>
       <div class="lantern-item" data-lantern="1">
         <div class="lantern-body">
@@ -660,6 +701,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
           <span class="lantern-text">Big Dreams</span>
         </div>
         <div class="lantern-flame"></div>
+        <span class="lantern-tap-chip">${config.lang === "en" ? "Tap" : "Ketuk"}</span>
       </div>
       <div class="lantern-item" data-lantern="2">
         <div class="lantern-body">
@@ -667,6 +709,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
           <span class="lantern-text">Happy Days</span>
         </div>
         <div class="lantern-flame"></div>
+        <span class="lantern-tap-chip">${config.lang === "en" ? "Tap" : "Ketuk"}</span>
       </div>
     </div>
 
@@ -985,6 +1028,8 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
         if (releasedCount >= 3) {
           playFanfare();
           launchCelebrationBurst();
+          const tapPrompt = document.getElementById('lantern-tap-prompt');
+          if (tapPrompt) tapPrompt.style.display = 'none';
           const nextBtn = document.getElementById('lantern-next-btn');
           if (nextBtn) nextBtn.style.display = 'inline-block';
         }
