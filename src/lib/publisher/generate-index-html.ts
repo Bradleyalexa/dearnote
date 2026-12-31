@@ -1,5 +1,6 @@
 import { PublishedConfig } from "../schemas/card-draft";
 import { injectDigitalGiftWidget } from "./digital-gift-widget";
+import { injectSoftSellFooter } from "./soft-sell-footer";
 import { generateClassicEditorialHtml } from "./templates/classic-editorial";
 import { generateScrapbookHtml } from "./templates/scrapbook";
 import { generatePinkBookFoldsHtml } from "./templates/pink-book-folds";
@@ -204,6 +205,7 @@ export function generateIndexHtml(config: PublishedConfig): string {
   }
   html = injectTailwindWarningSuppress(html);
   html = injectDigitalGiftWidget(html, config);
+  html = injectSoftSellFooter(html, config);
   if (config.lang === "en") {
     html = injectEnglishTranslationScript(html);
   }

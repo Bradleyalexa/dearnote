@@ -772,32 +772,211 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
     let countdownStarted = false;
     let releasedCount = 0;
 
-    // ── Web Audio Sparkle Chimes ──
+    // ── Organic Acoustic Web Audio Engine (Zero Harsh Sine Beeps) ──
     let audioCtx = null;
+    let noiseBuf = null;
     function getCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
-    function playChime(freq, dur) {
+    function getNoiseBuffer(ctx) {
+      if (noiseBuf) return noiseBuf;
+      const len = ctx.sampleRate * 1.2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      noiseBuf = buf;
+      return buf;
+    }
+
+    // Warm plucked harp / celesta voice with soft attack, harmonic overtone & lowpass warmth
+    function playHarpNote(freq, dur, vol, delaySec) {
       try {
         const ctx = getCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.09, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + dur);
-      } catch(e) {}
+        const t0 = ctx.currentTime + (delaySec || 0);
+        const master = ctx.createGain();
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(Math.min(freq * 4.5, 3400), t0);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.4, 700), t0 + dur);
+
+        master.gain.setValueAtTime(0.0001, t0);
+        master.gain.linearRampToValueAtTime(vol || 0.055, t0 + 0.018);
+        master.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        const osc1 = ctx.createOscillator();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, t0);
+
+        const osc2 = ctx.createOscillator();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, t0);
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.22, t0);
+
+        osc1.connect(lp);
+        osc2.connect(g2);
+        g2.connect(lp);
+        lp.connect(master);
+        master.connect(ctx.destination);
+
+        osc1.start(t0);
+        osc2.start(t0);
+        osc1.stop(t0 + dur + 0.04);
+        osc2.stop(t0 + dur + 0.04);
+      } catch (e) {}
     }
+
+    // 1. Countdown pocket-watch mechanical tick + soft warm bell overtone
+    function playClockTick(stepIdx) {
+      try {
+        const ctx = getCtx();
+        const t0 = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = getNoiseBuffer(ctx);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1750 + stepIdx * 180, t0);
+        bp.Q.setValueAtTime(3.2, t0);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.09, t0 + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.038);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(ctx.destination);
+        src.start(t0);
+        src.stop(t0 + 0.045);
+
+        const bellNotes = [392.0, 440.0, 493.88]; // G4 -> A4 -> B4 warm resolve
+        playHarpNote(bellNotes[stepIdx % bellNotes.length], 0.45, 0.038, 0.006);
+      } catch (e) {}
+    }
+
+    // 2. Realistic distant firework pop + golden sparkle crackles
+    function playFireworkBurst(delaySec) {
+      try {
+        const ctx = getCtx();
+        const t0 = ctx.currentTime + (delaySec || 0);
+
+        // Distant warm low thump
+        const sub = ctx.createOscillator();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(115, t0);
+        sub.frequency.exponentialRampToValueAtTime(34, t0 + 0.19);
+        const subGain = ctx.createGain();
+        subGain.gain.setValueAtTime(0.0001, t0);
+        subGain.gain.linearRampToValueAtTime(0.11, t0 + 0.012);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+        sub.connect(subGain);
+        subGain.connect(ctx.destination);
+        sub.start(t0);
+        sub.stop(t0 + 0.26);
+
+        // Soft low-passed burst puff
+        const puff = ctx.createBufferSource();
+        puff.buffer = getNoiseBuffer(ctx);
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(420, t0);
+        lp.frequency.exponentialRampToValueAtTime(120, t0 + 0.22);
+        const pGain = ctx.createGain();
+        pGain.gain.setValueAtTime(0.0001, t0);
+        pGain.gain.linearRampToValueAtTime(0.08, t0 + 0.01);
+        pGain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.25);
+        puff.connect(lp);
+        lp.connect(pGain);
+        pGain.connect(ctx.destination);
+        puff.start(t0);
+        puff.stop(t0 + 0.27);
+
+        // Delicate staggered sparkle crackles
+        for (let i = 0; i < 6; i++) {
+          const ct = t0 + 0.06 + Math.random() * 0.26;
+          const cr = ctx.createBufferSource();
+          cr.buffer = getNoiseBuffer(ctx);
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'bandpass';
+          hp.frequency.setValueAtTime(2800 + Math.random() * 2600, ct);
+          hp.Q.setValueAtTime(2.5, ct);
+          const cg = ctx.createGain();
+          cg.gain.setValueAtTime(0.0001, ct);
+          cg.gain.linearRampToValueAtTime(0.024, ct + 0.004);
+          cg.gain.exponentialRampToValueAtTime(0.0001, ct + 0.028);
+          cr.connect(hp);
+          hp.connect(cg);
+          cg.connect(ctx.destination);
+          cr.start(ct);
+          cr.stop(ct + 0.035);
+        }
+      } catch (e) {}
+    }
+
+    // 3. Wish lantern lift: gentle warm breeze whoosh + dreamy pentatonic harp chord
+    function playLanternRelease(idx) {
+      try {
+        const ctx = getCtx();
+        const t0 = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = getNoiseBuffer(ctx);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(280, t0);
+        bp.frequency.exponentialRampToValueAtTime(920, t0 + 0.36);
+        bp.Q.setValueAtTime(1.6, t0);
+        const wg = ctx.createGain();
+        wg.gain.setValueAtTime(0.0001, t0);
+        wg.gain.linearRampToValueAtTime(0.032, t0 + 0.1);
+        wg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+        src.connect(bp);
+        bp.connect(wg);
+        wg.connect(ctx.destination);
+        src.start(t0);
+        src.stop(t0 + 0.45);
+
+        const chords = [
+          [523.25, 659.25], // C5, E5
+          [587.33, 783.99], // D5, G5
+          [659.25, 987.77], // E5, B5
+        ];
+        const pair = chords[(idx - 1 + 3) % 3];
+        playHarpNote(pair[0], 0.9, 0.048, 0.02);
+        playHarpNote(pair[1], 1.1, 0.042, 0.11);
+      } catch (e) {}
+    }
+
+    // 4. Midnight celebration harp glissando + distant firework pops
     function playFanfare() {
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
-        setTimeout(() => playChime(f, 0.4), i * 85);
+      const notes = [523.25, 587.33, 659.25, 783.99, 987.77, 1046.5];
+      notes.forEach((f, i) => {
+        playHarpNote(f, 1.15, 0.042, i * 0.075);
       });
+      playFireworkBurst(0.12);
+      playFireworkBurst(0.42);
+    }
+
+    // 5. Tactile Polaroid paper-card flick
+    function playPaperFlick() {
+      try {
+        const ctx = getCtx();
+        const t0 = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = getNoiseBuffer(ctx);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1350, t0);
+        bp.Q.setValueAtTime(1.4, t0);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.045, t0 + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.048);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(ctx.destination);
+        src.start(t0);
+        src.stop(t0 + 0.055);
+      } catch (e) {}
     }
 
     // ── BGM Controls ──
@@ -997,7 +1176,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
           if (labelEl) labelEl.textContent = i < 3 ? 'COUNTDOWN' : 'HAPPY NEW YEAR';
           if (statusEl) statusEl.textContent = i < 3 ? 'GET READY ✨' : 'CHEERS TO 2027! 🥂';
           if (i < 3) {
-            playChime(523.25 + i * 110, 0.25);
+            playClockTick(i);
           } else {
             playFanfare();
             launchCelebrationBurst();
@@ -1017,7 +1196,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
         if (item.classList.contains('released')) return;
         item.classList.add('released');
         releasedCount++;
-        playChime(659.25 + releasedCount * 130, 0.35);
+        playLanternRelease(releasedCount);
         spawnFirework(W * 0.5, H * 0.28);
         const counter = document.getElementById('lantern-counter');
         if (counter) {
@@ -1055,7 +1234,7 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
         card.addEventListener('click', () => {
           currentPhotoIdx = (currentPhotoIdx + 1) % PHOTOS.length;
           layoutPolaroids();
-          playChime(784, 0.2);
+          playPaperFlick();
         });
         stack.appendChild(card);
       });
@@ -1108,8 +1287,9 @@ export function generateNewYearMagicHtml(config: PublishedConfig): string {
 
     // ── 6. Finale Tap-for-Fireworks ──
     document.getElementById('ch-finale').addEventListener('click', (e) => {
+      if (e.target && e.target.closest && e.target.closest('a, button')) return;
       spawnFirework(e.clientX, e.clientY);
-      playChime(659 + Math.random() * 440, 0.25);
+      playFireworkBurst(0);
     });
   </script>
 </body>
