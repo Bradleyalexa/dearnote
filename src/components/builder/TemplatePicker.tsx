@@ -205,6 +205,42 @@ export const TEMPLATE_REGISTRY: {
     accent: "linear-gradient(135deg, #050816, #1A1B41, #F5D076)",
     tags: ["New Year", "2027", "Fireworks", "Interactive", "Flagship"],
   },
+  {
+    id: "new_year_boarding",
+    name: "First-Class Boarding Pass 2027",
+    description: "Luxury aviation boarding pass from 2026 to 2027! Deep navy & archival ivory perforated ticket with Flight NY-2027 barcode, interactive terracotta passport stamp, airmail letter, and vintage travel postcards.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #122640, #FBF7EF, #C84B31)",
+    tags: ["New Year", "2027", "Travel", "Boarding Pass", "Interactive"],
+  },
+  {
+    id: "new_year_velvet",
+    name: "La Nuit 2027 (Velvet Champagne)",
+    description: "Parisian merlot burgundy, pearl cream & rose-gold soirée card! Tap the crystal champagne flutes to toast into 2027 with rising effervescent bubbles, acoustic glass clink, and velvet-matted keepsakes.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #3D0E18, #701C2E, #E8BCA8)",
+    tags: ["New Year", "2027", "Champagne", "Luxury", "Romantic"],
+  },
+  {
+    id: "new_year_mixtape",
+    name: "Memory Tape '27 (Analog Film)",
+    description: "Nostalgic 2026 → 2027 analog cassette & 35mm film time capsule! Press Play to spin the tape reels, roll the counter to 2027, read folded J-card liner notes, and flip date-stamped 35mm film frames.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #242E3A, #F6F0E4, #D9822B)",
+    tags: ["New Year", "2027", "Retro", "Cassette", "Film", "Indie"],
+  },
+  {
+    id: "new_year_porcelain",
+    name: "Cobalt 2027 (Royal Porcelain)",
+    description: "Delft royal cobalt blue, porcelain white & brushed silver New Year stationery! Tap the embossed silver 2027 seal to bloom cobalt firework filigree, read double-framed porcelain letterpress, and admire tile-matted photos.",
+    category: "hari_raya",
+    audience: ["general", "couple", "friend", "family"],
+    accent: "linear-gradient(135deg, #163A70, #F8FAFD, #94A4B8)",
+    tags: ["New Year", "2027", "Porcelain", "Cobalt", "Luxury", "Editorial"],
+  },
   // ── Luxury Seasonal Collection — Ornate / Grand Festive ──
   {
     id: "christmas_atelier",
@@ -536,6 +572,22 @@ const TEMPLATE_TRANSLATIONS: Record<
       name: "New Year 2027 Magic",
       description: "Template Tahun Baru 2027 megah bernuansa midnight navy & emas! Hitung mundur 3-2-1 kembang api, terbangkan 3 lampion harapan ke langit berbintang, baca surat foil emas, lihat polaroid kenangan 2026, dan tap langit untuk nyalakan kembang api!"
     },
+    new_year_boarding: {
+      name: "First-Class Boarding Pass 2027",
+      description: "Tiket pesawat first-class dari 2026 menuju 2027! Navy aviasi & kertas tiket krem perforasi dengan barcode Flight NY-2027, stempel paspor interaktif, surat airmail, dan galeri kartu pos perjalanan."
+    },
+    new_year_velvet: {
+      name: "La Nuit 2027 (Velvet Champagne)",
+      description: "Kartu soirée mewah bernuansa merah burgundy, mutiara krem & rose-gold! Ketuk gelas sampanye kristal untuk bersulang menyambut 2027 dengan gelembung halus dan denting kristal akustik."
+    },
+    new_year_mixtape: {
+      name: "Memory Tape '27 (Kaset & Film 35mm)",
+      description: "Kapsul waktu analog 2026 → 2027 bergaya kaset & film 35mm! Tekan PLAY untuk memutar gulungan kaset, baca surat di liner notes, dan lihat foto bergaya film strip bercap tanggal '26 12 31."
+    },
+    new_year_porcelain: {
+      name: "Cobalt 2027 (Porselen Biru & Perak)",
+      description: "Stationery Tahun Baru porselen putih, biru kobalt Delft & perak mewah! Ketuk segel perak 2027 untuk membuka ukiran kembang api kobalt, surat berbingkai ganda, dan galeri bergaya ubin porselen."
+    },
     christmas_atelier: {
       name: "Noël Atelier (Natal Mewah)",
       description: "Stationery Natal klasik bergaya British heritage — hijau pinus pekat, burgundy, ukiran garis halus daun holly emas, segel lilin interaktif, dan kertas katun."
@@ -710,6 +762,22 @@ const TEMPLATE_TRANSLATIONS: Record<
       name: "New Year 2027 Magic",
       description: "Midnight navy & champagne gold New Year flagship template! Trigger the 3-2-1 countdown fireworks, release 3 glowing wish lanterns into the starry sky, read golden-foil letters, flip 2026 Polaroid highlights, and tap the sky to launch fireworks!"
     },
+    new_year_boarding: {
+      name: "First-Class Boarding Pass 2027",
+      description: "Luxury aviation boarding pass from 2026 to 2027! Deep navy & archival ivory perforated ticket with Flight NY-2027 barcode, interactive terracotta passport stamp, airmail letter, and vintage travel postcards."
+    },
+    new_year_velvet: {
+      name: "La Nuit 2027 (Velvet Champagne)",
+      description: "Parisian merlot burgundy, pearl cream & rose-gold soirée card! Tap the crystal champagne flutes to toast into 2027 with rising effervescent bubbles, acoustic glass clink, and velvet-matted keepsakes."
+    },
+    new_year_mixtape: {
+      name: "Memory Tape '27 (Analog Film)",
+      description: "Nostalgic 2026 → 2027 analog cassette & 35mm film time capsule! Press Play to spin the tape reels, roll the counter to 2027, read folded J-card liner notes, and flip date-stamped 35mm film frames."
+    },
+    new_year_porcelain: {
+      name: "Cobalt 2027 (Royal Porcelain)",
+      description: "Delft royal cobalt blue, porcelain white & brushed silver New Year stationery! Tap the embossed silver 2027 seal to bloom cobalt firework filigree, read double-framed porcelain letterpress, and admire tile-matted photos."
+    },
     christmas_atelier: {
       name: "Noël Atelier (Christmas Ornate)",
       description: "British heritage luxury stationery in deep pine, oxblood burgundy & gold foil. Fine-line botanical holly engravings, tactile wax-sealed envelope opening, and cotton parchment letter."
@@ -879,10 +947,15 @@ export default function TemplatePicker({
   const currentTemplate = TEMPLATE_REGISTRY.find((t) => t.id === value);
 
   const PRIORITY_ORDER: TemplateType[] = [
-    // New Year pinned to very top
+    // Previous 3 New Year templates pinned at very top
     "new_year_magic",
     "new_year_deco",
     "new_year_minimal",
+    // 4 new New Year 2027 templates right below them
+    "new_year_boarding",
+    "new_year_velvet",
+    "new_year_mixtape",
+    "new_year_porcelain",
     // Hari Raya grouped right below New Year
     "imlek_fire_goat",
     "imlek_ming",

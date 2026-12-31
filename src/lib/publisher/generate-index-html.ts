@@ -20,6 +20,10 @@ import { generateSweetCradleHtml } from "./templates/sweet-cradle";
 import { generateTenderWelcomeHtml } from "./templates/tender-welcome";
 import { generateChristmasMagicHtml } from "./templates/christmas-magic";
 import { generateNewYearMagicHtml } from "./templates/new-year-magic";
+import { generateNewYearBoardingHtml } from "./templates/new-year-boarding";
+import { generateNewYearVelvetHtml } from "./templates/new-year-velvet";
+import { generateNewYearMixtapeHtml } from "./templates/new-year-mixtape";
+import { generateNewYearPorcelainHtml } from "./templates/new-year-porcelain";
 import { generateChristmasAtelierHtml } from "./templates/christmas-atelier";
 import { generateNewYearDecoHtml } from "./templates/new-year-deco";
 import { generateImlekMingHtml } from "./templates/imlek-ming";
@@ -145,6 +149,18 @@ export function generateIndexHtml(config: PublishedConfig): string {
       break;
     case "new_year_magic":
       html = generateNewYearMagicHtml(config);
+      break;
+    case "new_year_boarding":
+      html = generateNewYearBoardingHtml(config);
+      break;
+    case "new_year_velvet":
+      html = generateNewYearVelvetHtml(config);
+      break;
+    case "new_year_mixtape":
+      html = generateNewYearMixtapeHtml(config);
+      break;
+    case "new_year_porcelain":
+      html = generateNewYearPorcelainHtml(config);
       break;
     case "christmas_atelier":
       html = generateChristmasAtelierHtml(config);
